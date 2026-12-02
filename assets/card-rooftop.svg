@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 236" width="100%" role="img" aria-label="rooftop">
+  <defs><style>
+    .num{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:9.5px; letter-spacing:1.6px; fill:#5a6470; }
+    .repo{ font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; font-size:19px; font-weight:700; fill:#e6edf3; }
+    .desc{ font-family:-apple-system,"Segoe UI","PingFang SC",Helvetica,Arial,sans-serif; font-size:10.5px; fill:#7d8590; }
+    .meta{ font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:9px; letter-spacing:.8px; fill:#5a6470; }
+    .arrow{ font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif; font-size:14px; fill:#e6edf3; }
+  </style></defs>
+  <rect x="0.5" y="0.5" width="359" height="235" fill="#0d1117" stroke="#30363d" stroke-width="1"/>
+  <text class="num" x="24" y="34">01</text>
+  <rect x="329" y="26" width="6" height="6" fill="#e6edf3"/>
+  <text class="repo" x="24" y="88">rooftop</text>
+  <line x1="24" y1="108" x2="336" y2="108" stroke="#30363d" stroke-width="1"/>
+  <text class="desc" x="24" y="136">Pipers 生态上的 pnpm 单体仓，四</text>
+  <text class="desc" x="24" y="153">个子应用与前后端配对</text>
+  <text class="meta" x="24" y="200">TypeScript · 128,296</text>
+  <text class="arrow" x="336" y="202" text-anchor="end">↗</text>
+</svg>

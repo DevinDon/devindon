@@ -1,0 +1,71 @@
+name: profile data
+
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-data
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: install cloc
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq cloc
+
+      - name: clone repositories
+        run: |
+          set -u
+          mkdir -p "$RUNNER_TEMP/src"
+          missing=""
+          for r in rooftop pipers conductor universal-programming-language topomesh; do
+            if git clone --depth 1 --quiet "https://github.com/${GITHUB_REPOSITORY_OWNER}/${r}" "$RUNNER_TEMP/src/${r}"; then
+              echo "ok: ${r}"
+            else
+              echo "::warning::clone failed: ${r} (repo not public yet?)"
+              missing="${missing} ${r}"
+            fi
+          done
+          if [ -n "${missing}" ]; then
+            echo "not all repositories are reachable:${missing}"
+            echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
+
+      - name: count lines
+        if: env.SKIP != '1'
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/cloc"
+          for d in "$RUNNER_TEMP"/src/*; do
+            n=$(basename "$d")
+            cloc --json --quiet \
+              --exclude-dir=node_modules,.git,scratch,dist,target,targets,tmp,out-tsc,coverage,log,logs \
+              "$d" > "$RUNNER_TEMP/cloc/${n}.json"
+            echo "counted ${n}"
+          done
+
+      - name: render svg
+        if: env.SKIP != '1'
+        run: node scripts/render-profile.mjs "$RUNNER_TEMP/cloc"
+
+      - name: commit
+        if: env.SKIP != '1'
+        run: |
+          set -e
+          if git diff --quiet -- assets; then
+            echo "no change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git commit -m "chore(assets): refresh profile data [skip ci]"
+          git push
